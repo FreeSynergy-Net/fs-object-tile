@@ -4,7 +4,7 @@
 
 use crate::TileProblem;
 
-/// The highest zoom of the standard (PMTiles v3). A lower limit in force is checked by the caller.
+/// The highest zoom of the standard (`PMTiles` v3). A lower limit in force is checked by the caller.
 pub const MAX_ZOOM: u8 = 31;
 
 /// A zoom level, 0 to [`MAX_ZOOM`].

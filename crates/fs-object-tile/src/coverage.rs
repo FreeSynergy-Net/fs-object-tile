@@ -1,6 +1,6 @@
 //! The tiles of an area.
 //!
-//! Pattern: Iterator – in tile order along the Hilbert curve, the order a clustered PMTiles archive is written in.
+//! Pattern: Iterator – in tile order along the Hilbert curve, the order a clustered `PMTiles` archive is written in.
 
 use fs_object_place::Bounds;
 
