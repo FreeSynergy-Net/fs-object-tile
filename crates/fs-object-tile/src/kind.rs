@@ -13,9 +13,9 @@ pub struct TileKind;
 impl Declared for TileKind {
     const NAME: &'static str = "tile";
     const VERSION: u32 = 1;
-    const MARKING: Marking = Marking::Open;
-    const SIGHT: Sight = Sight::Everyone;
-    const AI_CEILING: AiCeiling = AiCeiling::ReadWrite;
+    const MARKING: Marking = Marking::Sensitive;
+    const SIGHT: Sight = Sight::Owner;
+    const AI_CEILING: AiCeiling = AiCeiling::None;
 }
 
 impl Kind for TileKind {

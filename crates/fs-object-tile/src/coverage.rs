@@ -63,7 +63,8 @@ impl Coverage {
             .collect()
     }
 
-    /// The tiles, level by level, each level along the Hilbert curve.
+    /// The tiles, level by level, each level along the Hilbert curve. The walk has no bound of its own: a caller checks
+    /// [`Coverage::count`] against its data limit BEFORE it iterates.
     pub fn tiles(&self) -> impl Iterator<Item = Tile> + use<> {
         let bounds = self.bounds;
         self.zooms

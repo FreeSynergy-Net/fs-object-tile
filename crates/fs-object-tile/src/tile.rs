@@ -8,11 +8,18 @@ use crate::projection::{cell, north_edge, west_edge};
 use crate::{TileProblem, Zoom};
 
 /// One tile: column `x` (west to east) and row `y` (north to south), both below 2^zoom.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct Tile {
     zoom: Zoom,
     x: u32,
     y: u32,
+}
+
+/// A tile is a position (about 150 m wide at zoom 18, under a centimetre at zoom 31): no tile reaches a log through `Debug`.
+impl std::fmt::Debug for Tile {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Tile(<masked>)")
+    }
 }
 
 impl Tile {
@@ -58,7 +65,8 @@ impl Tile {
         Self::new(zoom, x, y)
     }
 
-    /// The tile containing `place`; the latitude is clamped to the Web-Mercator range.
+    /// The tile containing `place`; the latitude is clamped to the Web-Mercator range. A tile made from a person's place is a
+    /// position too (at zoom 18 and above one building): it is as sensitive as the place, and the kind says so.
     #[must_use]
     pub fn containing(place: &Place, zoom: Zoom) -> Self {
         let (x, y) = cell(place.lon(), place.lat(), zoom);

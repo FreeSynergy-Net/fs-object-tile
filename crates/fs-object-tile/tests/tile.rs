@@ -27,7 +27,7 @@ fn area(w: f64, s: f64, e: f64, n: f64) -> Bounds {
 fn the_golden_declaration_row_of_the_tile_kind() {
     assert_eq!(
         declaration_of::<TileKind>(),
-        Declaration::new(Marking::Open, Sight::Everyone, AiCeiling::ReadWrite)
+        Declaration::new(Marking::Sensitive, Sight::Owner, AiCeiling::None)
     );
     assert_eq!(TileKind::VERSION, 1);
     assert_eq!(TileKind::NAME, "tile");
@@ -114,4 +114,10 @@ fn a_zoom_range_upside_down_is_refused() {
         TileProblem::InvalidZoom
     );
     assert_eq!(Zoom::new(32).unwrap_err(), TileProblem::InvalidZoom);
+}
+
+#[test]
+fn debug_of_a_tile_prints_no_address() {
+    let t = Tile::parse("10/558/355").unwrap();
+    assert!(!format!("{t:?}").contains("558"));
 }
