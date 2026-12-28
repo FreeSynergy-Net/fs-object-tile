@@ -96,7 +96,7 @@ fn a_box_over_the_antimeridian_has_tiles_on_both_sides() {
         ZoomRange::new(z(4), z(4)).unwrap(),
     );
     let xs: Vec<u32> = c.tiles().map(|t| t.x()).collect();
-    assert!(xs.iter().any(|x| *x == 0) && xs.iter().any(|x| *x == 15));
+    assert!(xs.contains(&0) && xs.contains(&15));
     assert_eq!(xs.len() as u64, c.count());
 }
 
