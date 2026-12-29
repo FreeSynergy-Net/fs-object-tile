@@ -1,11 +1,11 @@
 //! The tile address, the projection and the coverage.
 
-use fs_object::{AiCeiling, Declaration, Declared, Marking, Object, Sight, declaration_of};
+use fs_core_objects::{AiCeiling, Declaration, Declared, Marking, Object, Sight, declaration_of};
 use fs_object_place::{Bounds, Latitude, Longitude, Place};
 use fs_object_tile::{Coverage, Tile, TileKind, TileProblem, Zoom, ZoomRange};
 
-fn id() -> fs_object::ObjectId {
-    fs_object::ObjectId::from_bytes([1, 2, 3, 4, 5, 6, 0x70, 8, 0x80, 1, 2, 3, 4, 5, 6, 7])
+fn id() -> fs_core_objects::ObjectId {
+    fs_core_objects::ObjectId::from_bytes([1, 2, 3, 4, 5, 6, 0x70, 8, 0x80, 1, 2, 3, 4, 5, 6, 7])
         .expect("a version 7 id")
 }
 

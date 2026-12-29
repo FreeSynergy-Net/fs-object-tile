@@ -20,11 +20,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: FreeSynergy-Net/fs-tool-release/actions/setup-rust@f3a050fdaa5540f0619706bc9685d732dd20a3bf
+      - uses: FreeSynergy-Net/fs-tool-release/actions/setup-rust@20f5a8d9a50ff5f8c87a7b9b72dcf3d6b15b680f
         with:
           cache-key: semver
       - name: semver fs-object-tile
-        uses: FreeSynergy-Net/fs-tool-release/actions/semver-baseline@f3a050fdaa5540f0619706bc9685d732dd20a3bf
+        uses: FreeSynergy-Net/fs-tool-release/actions/semver-baseline@20f5a8d9a50ff5f8c87a7b9b72dcf3d6b15b680f
         with:
           package: fs-object-tile
           version: "0.1.0"

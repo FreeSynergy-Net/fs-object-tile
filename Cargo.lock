@@ -60,31 +60,13 @@ checksum = "4f551b382f601850b4f57052d064d1c60dca971aeee4ccb40ac103b87f766640"
 
 [[package]]
 name = "fs-core-code"
-version = "0.1.0"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "8d6bf6409956a4890873ca18ae7dc9c20cf1de5d0b825ef370befcc4393335f7"
+version = "0.4.0"
+source = "sparse+https://raw.githubusercontent.com/FreeSynergy-Net/Repository/main/crates/"
+checksum = "628189526e8adb6be1f9bb05376d7df9224056e7ac1c6e70ba7dc2a04533f9cd"
 
 [[package]]
-name = "fs-core-time"
-version = "0.1.0"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "035a3f99623be3e1d366cab546003483432978d95aa8e70a53e9502429c43642"
-
-[[package]]
-name = "fs-core-value"
-version = "0.1.0"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "f90924b3fa3f8cbbe2cc313813d5ed709c152e919a25ca22e36730cd17b6c8cb"
-dependencies = [
- "fs-core-code",
- "iri-string",
- "serde",
- "unicode-normalization",
-]
-
-[[package]]
-name = "fs-object"
-version = "0.9.0"
+name = "fs-core-objects"
+version = "0.11.0"
 dependencies = [
  "fs-core-time",
  "fs-core-value",
@@ -93,10 +75,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "fs-core-time"
+version = "0.4.0"
+source = "sparse+https://raw.githubusercontent.com/FreeSynergy-Net/Repository/main/crates/"
+checksum = "7030449c278153e20515d7ee951f1f34d137c3f8b97ecebd810115bd0dd7af81"
+
+[[package]]
+name = "fs-core-value"
+version = "0.4.0"
+source = "sparse+https://raw.githubusercontent.com/FreeSynergy-Net/Repository/main/crates/"
+checksum = "39139c3e8374d5a78a9c21ffea698f6005015eec60e91fa5fbbc01587477047d"
+dependencies = [
+ "fs-core-code",
+ "iri-string",
+ "serde",
+ "unicode-normalization",
+]
+
+[[package]]
 name = "fs-object-place"
 version = "0.1.0"
 dependencies = [
- "fs-object",
+ "fs-core-objects",
  "geo-uri",
 ]
 
@@ -105,7 +105,7 @@ name = "fs-object-tile"
 version = "0.1.0"
 dependencies = [
  "fast_hilbert",
- "fs-object",
+ "fs-core-objects",
  "fs-object-place",
 ]
 
