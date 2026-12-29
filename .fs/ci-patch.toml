@@ -1,6 +1,3 @@
-[registries.freesynergy]
-index = "sparse+https://raw.githubusercontent.com/FreeSynergy-Net/Repository/main/crates/"
-
 [patch.freesynergy]
 fs-core-objects = { git = "https://github.com/FreeSynergy-Net/fs-core-objects", rev = "b83f01d171ad8a70f028467a87cf6224fb12f8e9" }
 fs-object-place = { git = "https://github.com/FreeSynergy-Net/fs-object-place", rev = "2c69e87b7edd78f267c00df54f74531a43581b83" }
