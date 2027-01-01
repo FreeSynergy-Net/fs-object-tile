@@ -29,7 +29,7 @@ fn the_golden_declaration_row_of_the_tile_kind() {
         declaration_of::<TileKind>(),
         Declaration::new(Marking::Sensitive, Sight::Owner, AiCeiling::None)
     );
-    // the const asks for read; the contract (fs-object 0.9.0) still forces none for a masked kind until the consent and the host check exist
+    // the const asks for read; the contract (fs-object 0.10.0) still forces none for a masked kind until the consent and the host check exist
     assert_eq!(TileKind::AI_CEILING, AiCeiling::Read);
     assert_eq!(TileKind::VERSION, 1);
     assert_eq!(TileKind::NAME, "tile");

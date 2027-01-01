@@ -1,6 +1,0 @@
-[registries.freesynergy]
-index = "https://github.com/FreeSynergy-Net/fs-crates"
-
-[patch.freesynergy]
-fs-object = { git = "https://github.com/FreeSynergy-Net/fs-core-object", rev = "fc7c33b9db9a38c87f7929a5646581e46def2c17" }
-fs-object-place = { git = "https://github.com/FreeSynergy-Net/fs-object-place", rev = "89819c6d781c90ab2a5474638dd92fc5c25d75d2" }

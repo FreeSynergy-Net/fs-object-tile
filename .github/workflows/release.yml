@@ -18,7 +18,7 @@ jobs:
       id-token: write
       attestations: write
       packages: write
-    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@f3a050fdaa5540f0619706bc9685d732dd20a3bf
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@f40a552bbc3069c587d1866bb2b0dd122070e0cc
     with:
       kind: library                  # library mode must be asked for; an empty `binaries` without it is an error (no silent release without packages)
       # binaries stays EMPTY
